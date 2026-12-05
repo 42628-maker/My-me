@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="th">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#07110d">
+  <meta name="description" content="My me - แอปติดตามอาหาร การฝึกซ้อม และการฟื้นตัว">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="icon.svg">
+  <title>My me</title>
+  <style>
+    :root{--bg:#07110d;--panel:#101d17;--panel2:#14251c;--line:#23382c;--green:#a6f36b;--green2:#6fca45;--text:#f2f7f1;--muted:#a3b4a7;--danger:#ffb7a9}
+    *{box-sizing:border-box} body{margin:0;background:radial-gradient(ellipse at top,#14271b 0,#07110d 55%);color:var(--text);font-family:system-ui,-apple-system,"Segoe UI",sans-serif;min-height:100vh}
+    .wrap{max-width:760px;margin:auto;padding:20px 16px 90px}
+    header{display:flex;justify-content:space-between;align-items:center;margin:8px 0 22px}
+    .brand{font-size:27px;font-weight:900;letter-spacing:-1px}.brand span{color:var(--green)}
+    .tag{font-size:11px;color:var(--green);border:1px solid #385b31;padding:6px 10px;border-radius:99px}
+    .hero{background:linear-gradient(135deg,#193522,#102219);border:1px solid #31513a;border-radius:24px;padding:20px;margin-bottom:18px}
+    .eyebrow{color:var(--green);font-size:12px;font-weight:800;letter-spacing:1px}.hero h1{font-size:25px;line-height:1.25;margin:8px 0}.hero p{color:#c0d0c2;margin:0;font-size:14px}
+    .grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin:14px 0}
+    .stat,.card{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:15px}
+    .stat small,.muted{color:var(--muted)} .stat strong{display:block;font-size:21px;margin-top:5px}
+    h2{font-size:18px;margin:22px 0 10px} h3{font-size:15px;margin:0 0 8px}
+    .tabs{display:flex;gap:8px;overflow:auto;padding:4px 0 12px;position:sticky;top:0;background:#07110df2;z-index:3}
+    .tab{border:1px solid var(--line);background:var(--panel);color:var(--muted);padding:10px 14px;border-radius:99px;white-space:nowrap;font-weight:700}
+    .tab.active{background:var(--green);color:#10200e;border-color:var(--green)}
+    .section{display:none}.section.active{display:block}
+    .row{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:11px 0;border-bottom:1px solid var(--line)}
+    .row:last-child{border:0}.row label{display:flex;gap:10px;align-items:flex-start;flex:1}
+    input[type=checkbox]{accent-color:var(--green);width:19px;height:19px;margin-top:2px}
+    select,input,textarea{width:100%;background:#0a1510;color:var(--text);border:1px solid var(--line);border-radius:12px;padding:11px;font:inherit}
+    textarea{min-height:90px;resize:vertical}
+    button.primary{background:var(--green);color:#10200e;border:0;border-radius:12px;padding:12px 16px;font-weight:900;width:100%;margin-top:10px}
+    button.secondary{background:var(--panel2);color:var(--text);border:1px solid var(--line);border-radius:10px;padding:9px 12px}
+    .pill{font-size:11px;color:var(--green);background:#1a3020;border-radius:99px;padding:5px 9px}
+    .daylist{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;margin:10px 0}
+    .day{background:var(--panel);border:1px solid var(--line);color:var(--muted);border-radius:10px;padding:9px 2px;font-size:12px}
+    .day.active{background:var(--green);color:#10200e;border-color:var(--green);font-weight:900}
+    .progress{height:9px;background:#26382c;border-radius:99px;overflow:hidden;margin:9px 0}.bar{height:100%;background:var(--green);width:0;transition:width .2s}
+    .notice{font-size:12px;color:var(--muted);line-height:1.6;background:#111f17;border-radius:12px;padding:12px;margin-top:12px}
+    .log{padding:12px 0;border-bottom:1px solid var(--line)}.log strong{color:var(--green)}
+    footer{text-align:center;color:#819286;font-size:11px;margin-top:28px}
+    @media(min-width:600px){.grid{grid-template-columns:repeat(4,1fr)}}
+  </style>
+</head>
+<body>
+<div class="wrap">
+  <header><div class="brand">My <span>me.</span></div><div class="tag">SPORT MODE</div></header>
+  <div class="hero">
+    <div class="eyebrow">TRAIN • EAT • RECOVER</div>
+    <h1>เก่งขึ้นทีละวัน<br>แข็งแรงพร้อมลงแข่ง</h1>
+    <p>พื้นที่ติดตามมื้ออาหาร การฝึก และการฟื้นตัวของคุณ</p>
+  </div>
+  <div class="grid">
+    <div class="stat"><small>วันที่บันทึกวันนี้</small><strong id="todayDate">—</strong></div>
+    <div class="stat"><small>เช็กลิสต์วันนี้</small><strong id="doneCount">0 / 6</strong></div>
+    <div class="stat"><small>การฝึกวันนี้</small><strong id="todayWorkout">—</strong></div>
+    <div class="stat"><small>บันทึกทั้งหมด</small><strong id="logCount">0 วัน</strong></div>
+  </div>
+  <nav class="tabs">
+    <button class="tab active" data-tab="home">วันนี้</button>
+    <button class="tab" data-tab="food">อาหาร</button>
+    <button class="tab" data-tab="training">ฝึกซ้อม</button>
+    <button class="tab" data-tab="progress">ความคืบหน้า</button>
+  </nav>
+
+  <section id="home" class="section active">
+    <h2>เช็กลิสต์ประจำวัน</h2>
+    <div class="card">
+      <div id="dailyChecks"></div>
+      <div class="progress"><div class="bar" id="dailyBar"></div></div>
+      <small class="muted" id="dailyText">เริ่มบันทึกกิจวัตรของวันนี้</small>
+    </div>
+    <h2>แผนวันนี้</h2>
+    <div class="card" id="homePlan"></div>
+    <div class="notice">เช็กลิสต์เป็นเครื่องมือช่วยดูแลตัวเอง ไม่ใช่คะแนนการลดน้ำหนัก หากเหนื่อยผิดปกติ เจ็บ หรือเวียนหัว ให้หยุดพักและบอกผู้ใหญ่หรือโค้ช</div>
+  </section>
+
+  <section id="food" class="section">
+    <h2>ตารางอาหารประจำวัน</h2>
+    <p class="muted">กินให้พอสำหรับการเรียนและการฝึก ไม่งดมื้ออาหาร</p>
+    <div class="card">
+      <div class="row"><div><h3>เช้า · ก่อนเรียน</h3><div class="muted">ข้าว + ไข่ / ไก่ + นม</div></div><span class="pill">พลังงาน</span></div>
+      <div class="row"><div><h3>กลางวัน · พักเที่ยง</h3><div class="muted">ข้าว + ปลา / ไก่ + ผลไม้</div></div><span class="pill">เติมแรง</span></div>
+      <div class="row"><div><h3>ก่อนซ้อม</h3><div class="muted">กล้วย + นม หรือโยเกิร์ต หากหิว</div></div><span class="pill">ของว่าง</span></div>
+      <div class="row"><div><h3>หลังซ้อม · มื้อเย็น</h3><div class="muted">ข้าว + ไข่ / ปลา / ไก่ + ผลไม้</div></div><span class="pill">ฟื้นตัว</span></div>
+    </div>
+    <div class="notice">ผลไม้กินเสริมได้ แต่ไม่ควรใช้แทนมื้อหลักทั้งหมด โดยเฉพาะหลังซ้อม ควรมีอาหารที่ให้โปรตีนและคาร์โบไฮเดรตด้วย</div>
+  </section>
+
+  <section id="training" class="section">
+    <h2>ตารางฝึกประจำสัปดาห์</h2>
+    <div class="daylist" id="dayButtons"></div>
+    <div class="card" id="trainingPlan"></div>
+    <h2>บันทึกการฝึกวันนี้</h2>
+    <div class="card">
+      <label class="muted" for="workoutType">กิจกรรมที่ทำ</label>
+      <select id="workoutType">
+        <option>ชักเย่อ</option><option>วิ่งเบา</option><option>เวททั่วร่างกาย</option><option>ฝึกแกนกลาง</option><option>พักฟื้น</option><option>กิจกรรมอื่น</option>
+      </select>
+      <label class="muted" for="workoutNote" style="display:block;margin-top:10px">รายละเอียด / ความรู้สึก</label>
+      <textarea id="workoutNote" placeholder="เช่น วันนี้ซ้อมได้ดี รู้สึกสดชื่น..."></textarea>
+      <button class="primary" id="saveWorkout">บันทึกการฝึก</button>
+    </div>
+  </section>
+
+  <section id="progress" class="section">
+    <h2>ความคืบหน้าของฉัน</h2>
+    <div class="card">
+      <label class="muted" for="feeling">วันนี้ร่างกายรู้สึกอย่างไร</label>
+      <select id="feeling"><option>สดชื่น</option><option>ปกติ</option><option>เหนื่อยกว่าปกติ</option><option>ควรพักฟื้น</option></select>
+      <label class="muted" for="sleep" style="display:block;margin-top:10px">ชั่วโมงการนอน</label>
+      <input id="sleep" type="number" min="0" max="24" step="0.5" placeholder="เช่น 8">
+      <label class="muted" for="note" style="display:block;margin-top:10px">บันทึกเพิ่มเติม</label>
+      <textarea id="note" placeholder="สิ่งที่ทำได้ดี / สิ่งที่อยากพัฒนา"></textarea>
+      <button class="primary" id="saveProgress">บันทึกความคืบหน้า</button>
+    </div>
+    <h2>บันทึกล่าสุด</h2>
+    <div class="card" id="history"><span class="muted">ยังไม่มีบันทึก เริ่มบันทึกวันแรกได้เลย</span></div>
+    <button class="secondary" id="exportData" style="width:100%;margin-top:12px">ส่งออกข้อมูลสำรอง (.json)</button>
+    <div class="notice">ข้อมูลบันทึกอยู่ในอุปกรณ์และเบราว์เซอร์นี้ หากล้างข้อมูลเว็บไซต์หรือเปลี่ยนอุปกรณ์ ข้อมูลอาจหาย ควรส่งออกข้อมูลสำรองเป็นระยะ</div>
+  </section>
+  <footer>My me · ดูแลร่างกายให้พร้อม ไม่ฝืนเกินกำลัง</footer>
+</div>
+<script>
+const plans={
+"จันทร์":["ชักเย่อ","ฝึกตามแผนโค้ช และคูลดาวน์ให้ครบ"],
+"อังคาร":["วิ่งเบาตามกำลัง + เวทเบา","เน้นท่าถูกต้อง ไม่ฝึกจนหมดแรง"],
+"พุธ":["ชักเย่อ","ฝึกตามแผนโค้ชและเติมพลังหลังซ้อม"],
+"พฤหัสบดี":["วิ่งเบา + แกนกลาง","ปรับความหนักตามความสดชื่นของร่างกาย"],
+"ศุกร์":["ชักเย่อ","ฝึกตามแผนโค้ช"],
+"เสาร์":["เวทเบา หรือกิจกรรมที่ชอบ","เน้นคุณภาพท่าและการฟื้นตัว"],
+"อาทิตย์":["พักฟื้น","พักผ่อน ยืดเหยียดเบา ๆ หากสบายตัว"]
+};
+const days=Object.keys(plans), checks=["กินมื้อเช้า","กินมื้อกลางวัน","กินมื้อเย็นหลังซ้อม","กินของว่างเมื่อหิว","ดื่มน้ำสม่ำเสมอ","พักผ่อนเพียงพอ"];
+const keyToday=()=>new Date().toLocaleDateString("en-CA");
+const load=()=>JSON.parse(localStorage.getItem("myme_data")||"{}");
+const save=d=>localStorage.setItem("myme_data",JSON.stringify(d));
+let data=load(), selectedDay=days[(new Date().getDay()+6)%7];
+document.getElementById("todayDate").textContent=new Date().toLocaleDateString("th-TH",{day:"numeric",month:"short"});
+function today(){let k=keyToday();data[k]??={checks:Array(6).fill(false),logs:[]};return data[k]}
+function renderChecks(){let t=today();document.getElementById("dailyChecks").innerHTML=checks.map((c,i)=>`<div class="row"><label><input type="checkbox" data-check="${i}" ${t.checks[i]?"checked":""}><span>${c}</span></label></div>`).join("");document.querySelectorAll("[data-check]").forEach(el=>el.addEventListener("change",e=>{t.checks[+e.target.dataset.check]=e.target.checked;save(data);render()}))}
+function renderDays(){document.getElementById("dayButtons").innerHTML=days.map(d=>`<button class="day ${d===selectedDay?"active":""}" data-day="${d}">${d.slice(0,3)}</button>`).join("");document.querySelectorAll("[data-day]").forEach(b=>b.onclick=()=>{selectedDay=b.dataset.day;renderDays();renderPlan()})}
+function renderPlan(){let p=plans[selectedDay];document.getElementById("trainingPlan").innerHTML=`<span class="pill">${selectedDay}</span><h3 style="margin-top:12px">${p[0]}</h3><p class="muted">${p[1]}</p>`}
+function render(){
+ renderChecks();let t=today(),n=t.checks.filter(Boolean).length;
+ document.getElementById("doneCount").textContent=n+" / 6";document.getElementById("dailyBar").style.width=(n/6*100)+"%";document.getElementById("dailyText").textContent=n===6?"ครบแล้ว เยี่ยมมาก!":"ทำไปแล้ว "+n+" จาก 6 รายการ";
+ document.getElementById("todayWorkout").textContent=plans[days[(new Date().getDay()+6)%7]][0];
+ document.getElementById("homePlan").innerHTML=`<span class="pill">${days[(new Date().getDay()+6)%7]}</span><h3 style="margin-top:10px">${plans[days[(new Date().getDay()+6)%7]][0]}</h3><p class="muted">${plans[days[(new Date().getDay()+6)%7]][1]}</p>`;
+ let logs=Object.entries(data).filter(([k,v])=>v.progress||v.logs?.length).sort((a,b)=>b[0].localeCompare(a[0]));
+ document.getElementById("logCount").textContent=logs.length+" วัน";
+ document.getElementById("history").innerHTML=logs.length?logs.slice(0,12).map(([k,v])=>`<div class="log"><strong>${new Date(k+"T12:00:00").toLocaleDateString("th-TH",{day:"numeric",month:"short",year:"numeric"})}</strong><div class="muted">${v.progress?.feeling||""}${v.progress?.sleep? " · นอน "+v.progress.sleep+" ชม.":""}</div><div>${(v.progress?.note||"").replace(/[<>&"]/g,c=>({"<":"&lt;",">":"&gt;","&":"&amp;",'"':"&quot;"}[c]))}</div>${(v.logs||[]).map(l=>`<div class="muted">ฝึก: ${l.type} — ${l.note||"ไม่มีรายละเอียด"}</div>`).join("")}</div>`).join(""):'<span class="muted">ยังไม่มีบันทึก เริ่มบันทึกวันแรกได้เลย</span>';
+}
+document.querySelectorAll(".tab").forEach(b=>b.onclick=()=>{document.querySelectorAll(".tab").forEach(x=>x.classList.toggle("active",x===b));document.querySelectorAll(".section").forEach(s=>s.classList.toggle("active",s.id===b.dataset.tab))});
+document.getElementById("saveWorkout").onclick=()=>{let t=today();t.logs.push({type:document.getElementById("workoutType").value,note:document.getElementById("workoutNote").value,date:new Date().toISOString()});save(data);document.getElementById("workoutNote").value="";render();alert("บันทึกการฝึกแล้ว")};
+document.getElementById("saveProgress").onclick=()=>{let t=today();t.progress={feeling:document.getElementById("feeling").value,sleep:document.getElementById("sleep").value,note:document.getElementById("note").value};save(data);render();alert("บันทึกความคืบหน้าแล้ว")};
+document.getElementById("exportData").onclick=()=>{let blob=new Blob([JSON.stringify(data,null,2)],{type:"application/json"}),a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download="my-me-backup.json";a.click();URL.revokeObjectURL(a.href)};
+renderDays();renderPlan();render();
+if("serviceWorker" in navigator && location.protocol.startsWith("http")) navigator.serviceWorker.register("./sw.js").catch(()=>{});
+</script>
+</body></html>
